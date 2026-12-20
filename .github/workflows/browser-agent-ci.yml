@@ -1,0 +1,29 @@
+name: Browser Agent CI
+
+on:
+  push:
+    paths:
+      - "browser-agent/**"
+      - ".github/workflows/browser-agent-ci.yml"
+  pull_request:
+    paths:
+      - "browser-agent/**"
+      - ".github/workflows/browser-agent-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python source
+        run: python -m py_compile browser-agent/server.py
+      - name: Validate dependency file
+        run: |
+          grep -q '^mcp' browser-agent/requirements.txt
+          grep -q '^playwright' browser-agent/requirements.txt
+      - name: Build container image
+        run: docker build -t sudipa-browser-agent:ci browser-agent
