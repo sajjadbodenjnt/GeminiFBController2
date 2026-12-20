@@ -4,7 +4,6 @@ services:
     runtime: docker
     rootDir: browser-agent
     plan: starter
-    healthCheckPath: /
     disk:
       name: browser-profile
       mountPath: /data
