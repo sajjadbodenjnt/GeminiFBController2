@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: sudipa-browser-agent
+    runtime: docker
+    rootDir: browser-agent
+    plan: starter
+    healthCheckPath: /
+    disk:
+      name: browser-profile
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: AGENT_API_TOKEN
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: facebook.com,m.facebook.com,www.facebook.com
+      - key: BROWSER_PROFILE_DIR
+        value: /data/browser-profile
